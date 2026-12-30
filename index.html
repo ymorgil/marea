@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Marea · 20 minutos de estiramientos</title>
+<meta name="description" content="100 días de estiramientos guiados, 20 minutos al día.">
+<meta name="theme-color" content="#cfe6e8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Marea">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--cielo:#cfe6e8;--fondo:#f3f8f8;--tinta:#0d3039;--suave:#47656d;--mar:#0b5d6b;--mar2:#3f97a3;--linea:#c9dcde;--sol:#f6b73c;--blanco:#fff;
+--red:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{background:var(--cielo);-webkit-text-size-adjust:100%}
+body{font:400 19px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:var(--fondo);min-height:100dvh}
+h1,h2,h3,button,.num{font-family:var(--red)}
+button{font-size:19px;font-weight:700;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:4px solid var(--sol);outline-offset:2px}
+.pri{display:block;width:100%;min-height:64px;padding:12px 20px;border-radius:20px;background:var(--mar);color:#fff;font-size:23px}
+.pri:active{background:#084753}
+.sec{display:block;width:100%;min-height:56px;padding:10px 18px;border-radius:18px;border:2px solid var(--mar);color:var(--mar);background:var(--blanco)}
+.col{max-width:560px;margin:0 auto;padding:0 20px}
+/* inicio */
+#mar{position:relative;background:var(--cielo);padding-top:env(safe-area-inset-top);overflow:hidden}
+#mar svg{display:block;width:100%;height:270px}
+#mar .txt{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 24px)}
+#mar h1{font-size:54px;line-height:1;letter-spacing:-.02em}
+#mar p{font-size:20px;margin-top:8px}
+#ola{transition:transform 1.2s ease-out}
+.hoy{padding-top:26px}
+.hoy h2{font-size:29px;line-height:1.15;text-wrap:balance}
+.hoy>.col>p{color:var(--suave);margin:8px 0 20px}
+.hoy .sec{margin-top:12px}
+.datos{display:flex;gap:28px;margin:26px 0 6px;padding:18px 0;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+.datos div{flex:1}.datos b{display:block;font:700 32px/1.1 var(--red);font-variant-numeric:tabular-nums}.datos span{font-size:17px;color:var(--suave)}
+.fase{margin-top:30px}.fase h3{font-size:22px}.fase p{font-size:17px;color:var(--suave);margin:2px 0 12px}
+.dias{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.dias button{aspect-ratio:1;border-radius:14px;background:var(--blanco);border:1.5px solid var(--linea);font-size:18px;font-variant-numeric:tabular-nums;padding:0}
+.dias .ok{background:var(--mar);border-color:var(--mar);color:#fff}
+.dias .sig{background:var(--sol);border-color:var(--sol)}
+.pie{padding:34px 0 calc(34px + env(safe-area-inset-bottom))}
+.pie p{font-size:17px;color:var(--suave);margin-top:18px}
+/* sesión */
+#sesion{position:fixed;inset:0;background:var(--fondo);display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 10px) 20px calc(env(safe-area-inset-bottom) + 16px);overflow:auto}
+#sesion>*{width:100%;max-width:560px;margin-left:auto;margin-right:auto}
+.cab{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:17px;color:var(--suave);min-height:48px}
+.cab button{color:var(--mar);min-height:48px;padding:0 4px}
+.barra{height:8px;border-radius:9px;background:var(--linea);overflow:hidden;flex:none}
+.barra i{display:block;height:100%;background:var(--mar2);width:0}
+#dib{flex:1 1 200px;min-height:170px;max-height:340px;margin-top:12px;border-radius:26px;background:var(--cielo);overflow:hidden}
+#dib svg{width:100%;height:100%;display:block}
+#nom{font-size:28px;line-height:1.12;margin-top:14px;text-wrap:balance}
+#lado{font:700 20px var(--red);color:var(--mar);min-height:28px}
+#como{font-size:19px;min-height:84px;margin-top:4px}
+.reloj{display:flex;align-items:baseline;gap:14px;margin-top:6px}
+#seg{font:700 82px/1 var(--red);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+#estado{font:700 21px var(--red);color:var(--suave)}
+.prep #seg{color:#935b00}.prep #estado{color:#935b00}
+.ctl{display:grid;grid-template-columns:1fr 1.7fr 1fr;gap:10px;margin-top:12px;flex:none}
+.ctl .pri,.ctl .sec{padding:8px 4px;min-height:66px}.ctl .sec{font-size:17px}
+/* hojas */
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:600px;max-height:90dvh;border-radius:28px 28px 0 0;background:var(--fondo);color:inherit}
+dialog::backdrop{background:rgba(13,48,57,.55)}
+.hoja{padding:26px 20px calc(env(safe-area-inset-bottom) + 22px)}
+.hoja h2{font-size:28px;line-height:1.15;margin-bottom:8px}.hoja p{margin-bottom:14px}
+.hoja .pri,.hoja .sec{margin-top:12px}
+.lista{list-style:none;padding:0;margin:0 0 14px}
+.lista li{display:flex;gap:14px;align-items:center;padding:8px 0;border-bottom:1px solid var(--linea)}
+.lista svg{width:92px;height:68px;border-radius:14px;background:var(--cielo);flex:none}
+.lista small{display:block;font-size:16px;color:var(--suave)}
+.op{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;border-bottom:1px solid var(--linea);font-size:19px}
+.op input{width:30px;height:30px;accent-color:var(--mar)}
+textarea{width:100%;height:84px;font:16px ui-monospace,monospace;padding:10px;border:2px solid var(--linea);border-radius:14px;margin-top:12px}
+summary{font-weight:700;padding:16px 0;min-height:56px;cursor:pointer}
+.av{min-height:24px;font-weight:700;color:var(--mar)}
+@media (max-height:700px){#como{font-size:17px;min-height:74px}#seg{font-size:62px}#nom{font-size:24px;margin-top:8px}.ctl .pri,.ctl .sec{min-height:56px}#dib{min-height:140px}}
+@media (prefers-reduced-motion:reduce){#ola{transition:none}}
+</style>
+</head>
+<body>
+<main id="inicio">
+  <header id="mar">
+    <svg viewBox="0 0 400 270" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <circle cx="318" cy="92" r="40" fill="#f6b73c"/>
+      <g id="ola">
+        <path d="M-40 14Q0-6 40 14T120 14T200 14T280 14T360 14T440 14V400H-40Z" fill="#8cc4ca"/>
+        <path d="M-70 32Q-30 14 10 32T90 32T170 32T250 32T330 32T410 32T490 32V400H-70Z" fill="#3f97a3"/>
+        <path d="M-20 54Q20 36 60 54T140 54T220 54T300 54T380 54T460 54V400H-20Z" fill="#0b5d6b"/>
+      </g>
+    </svg>
+    <div class="txt"><div class="col"><h1 id="tDia"></h1><p id="tSub"></p></div></div>
+  </header>
+  <section class="hoy"><div class="col">
+    <h2 id="tRut"></h2><p id="tDes"></p>
+    <button class="pri" id="bEmpezar"></button>
+    <button class="sec" id="bVer">Ver los ejercicios</button>
+    <div class="datos"><div><b id="nHechos"></b><span>días hechos</span></div><div><b id="nRacha"></b><span>seguidos</span></div><div><b id="nMin"></b><span>minutos</span></div></div>
+    <div id="fases"></div>
+    <div class="pie"><button class="sec" id="bAj">Ajustes y ayuda</button>
+    <p>Los estiramientos deben tirar, nunca doler. Esta app no sustituye a un médico o fisioterapeuta.</p></div>
+  </div></section>
+</main>
+
+<section id="sesion" hidden aria-label="Sesión guiada">
+  <div class="cab"><button id="bSalir">Salir</button><span id="vuelta"></span><span id="queda" class="num"></span></div>
+  <div class="barra"><i id="prog"></i></div>
+  <div id="dib"></div>
+  <h2 id="nom"></h2><div id="lado"></div><p id="como"></p>
+  <div class="reloj"><span id="seg"></span><span id="estado"></span></div>
+  <div class="ctl"><button class="sec" id="bAnt">Anterior</button><button class="pri" id="bPausa">Pausa</button><button class="sec" id="bSig">Saltar</button></div>
+</section>
+
+<dialog id="dlg"><div class="hoja" id="hoja"></div></dialog>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+/* ───────── Dibujos: figura articulada. Coordenadas en un lienzo de 300 de ancho, suelo en y=190 ───────── */
+const L={muslo:46,pierna:46,brazo:32,ante:30};
+const SUP={sh:[90,178],hip:[154,178],hd:[65,174],f:-90,fF:[200,185],fB:[194,185],hF:[146,185],hB:[142,185],kn:-1,el:-1,g:1};
+const PIE={sh:[150,32],hip:[150,96],hd:[148,7],f:180,fF:[154,186],fB:[146,186],hF:[146,92],hB:[142,92],kn:1,el:-1,g:-1};
+const CUA={sh:[100,127],hip:[164,134],hd:[78,122],f:130,kF:[166,179],kB:[160,179],fF:[210,183],fB:[204,183],hF:[102,186],hB:[96,186],el:1,g:1};
+const FRE={front:1,sh:[150,34],hip:[150,96],hd:[150,5],sw:19,hw:9,fF:[166,186],fB:[134,186],hF:[180,92],hB:[120,92],kn:0,eF:-1,eB:1,g:0};
+const p=(b,o)=>({...b,...o});
+const D={
+ marcha:[p(PIE,{fF:[132,148],hB:[122,70],hF:[166,84]}),p(PIE,{fB:[132,148],hF:[122,70],hB:[166,84]})],
+ brazos:[p(FRE,{}),p(FRE,{hF:[230,34],hB:[70,34]}),p(FRE,{hF:[182,-26],hB:[118,-26]})],
+ gato:[p(CUA,{b:15,hd:[78,146],f:100}),p(CUA,{b:-9,hd:[80,108],f:170})],
+ nino:[p(CUA,{}),p(CUA,{hip:[188,160],sh:[126,169],hd:[102,176],f:100,kF:[148,180],kB:[144,180],fF:[193,184],fB:[189,184],hF:[66,185],hB:[62,185],b:8})],
+ rodilla:[p(SUP,{}),p(SUP,{fF:[172,118],hF:[134,137],hB:[131,139]})],
+ rodillas:[p(SUP,{}),p(SUP,{fF:[172,118],fB:[168,120],hF:[134,137],hB:[131,139]})],
+ giro:[.0,.5,1].map(t=>({top:1,sh:[96,110],hip:[158,110],hd:[68,110],f:0,sw:15,hw:8,hF:[92,170],hB:[92,50],eF:1,eB:-1,kF:[180,152-68*t],kB:[176,136-68*t],fF:[220,138-46*t],fB:[214,124-46*t],g:0})),
+ figura4:[p(SUP,{kF:[177,138],kB:[171,139]}),p(SUP,{fB:[190,130],kB:[144,133],fF:[143,128],kF:[186,146],hF:[143,146],hB:[140,150]})],
+ puente:[p(SUP,{}),p(SUP,{hip:[149,150]})],
+ pelvis:[p(SUP,{b:9}),p(SUP,{b:-1,hip:[153,175]})],
+ gemelo:[p(PIE,{sh:[150,56],hip:[176,114],hd:[143,31],fF:[138,186],fB:[232,184],hF:[92,66],hB:[92,58],wall:84}),p(PIE,{sh:[130,62],hip:[163,117],hd:[121,38],fF:[138,186],fB:[232,184],hF:[92,68],hB:[92,60],wall:84})],
+ flexor:[p(PIE,{sh:[138,75],hip:[136,139],hd:[136,50],fF:[80,186],kB:[150,181],fB:[195,184],hF:[100,122],hB:[96,122],gB:1}),p(PIE,{sh:[121,80],hip:[118,144],hd:[118,55],fF:[80,186],kB:[151,181],fB:[196,184],hF:[88,130],hB:[84,130],gB:1})],
+ isquios:[p(SUP,{fF:[176,126],hF:[122,146],hB:[118,148],strap:1}),p(SUP,{fF:[162,87],hF:[122,140],hB:[118,142],strap:1})],
+ mariposa:[p(FRE,{sh:[150,108],hip:[150,168],hd:[150,79],kF:[194,166],kB:[106,166],fF:[158,184],fB:[142,184],hF:[160,178],hB:[140,178]}),p(FRE,{sh:[150,118],hip:[150,168],hd:[150,92],kF:[196,176],kB:[104,176],fF:[158,184],fB:[142,184],hF:[160,178],hB:[140,178]})],
+ cuello:[p(FRE,{hF:[160,-9],eF:1}),p(FRE,{hd:[161,9],hF:[160,-6],eF:1})],
+ hombro:[p(FRE,{hF:[122,58],hB:[142,62],eB:1}),p(FRE,{hF:[109,42],hB:[138,48],eB:1})],
+ mesa:[p(PIE,{sh:[132,36],hip:[152,97],hd:[124,12],hF:[76,60],hB:[76,56],fF:[190,186],fB:[184,186],wall:68}),p(PIE,{sh:[134,96],hip:[196,99],hd:[111,101],f:110,hF:[76,82],hB:[76,78],fF:[196,186],fB:[190,186],wall:68})],
+ pecho:[p(PIE,{hF:[160,91],hB:[158,91]}),p(PIE,{sh:[148,33],hd:[150,8],hF:[196,71],hB:[192,71],b:-4})],
+ lateral:[p(FRE,{hB:[126,-27]}),p(FRE,{sh:[170,38],hd:[182,12],tilt:20,hB:[204,-8],hF:[174,102]})],
+ cuad:[p(PIE,{kF:[151,141],hB:[98,56],hF:[158,92],wall:90}),p(PIE,{kF:[155,141],fF:[180,102],hF:[176,88],hB:[98,56],wall:90})],
+ pajaro:[p(CUA,{kF:0,kB:0,kn:1}),p(CUA,{kF:0,kB:0,kn:1,hF:[39,116],hd:[77,118],fB:[262,130],gB:-1})],
+ esfinge:[p(CUA,{kF:0,kB:0,kn:1,sh:[106,176],hip:[170,180],hd:[82,173],fF:[266,183],fB:[263,183],hF:[78,185],hB:[74,185],el:-1}),p(CUA,{kF:0,kB:0,kn:1,sh:[111,153],hip:[170,180],hd:[99,130],f:180,fF:[266,183],fB:[263,183],hF:[80,185],hB:[76,185],el:-1,b:-5})],
+ respira:[p(SUP,{hF:[134,164],hB:[118,164],b:1}),p(SUP,{hF:[134,159],hB:[118,159],b:7})]
+};
+const ZOOM={cuello:'72 -38 156 116',hombro:'72 -38 156 116'};
+const mez=(a,b,t)=>a+(b-a)*t, mp=(a,b,t)=>[mez(a[0],b[0],t),mez(a[1],b[1],t)];
+function mezcla(A,B,t){const o={...A};for(const k in B){const x=A[k],y=B[k];
+  if(Array.isArray(y))o[k]=Array.isArray(x)?mp(x,y,t):y;
+  else if(typeof y==='number'&&['b','f','tilt','sw','hw'].includes(k))o[k]=mez(x||0,y,t);else o[k]=y}
+  for(const k of ['b','tilt'])if(k in A&&!(k in B))o[k]=A[k]*(1-t);return o}
+function ik(a,t,l1,l2,s){let dx=t[0]-a[0],dy=t[1]-a[1],d=Math.hypot(dx,dy)||.01,an=Math.atan2(dy,dx);d=Math.max(Math.abs(l1-l2)+1,Math.min(d,l1+l2-.2));
+  const c=(l1*l1+d*d-l2*l2)/(2*l1*d),r=an+(s||0)*Math.acos(Math.max(-1,Math.min(1,c)));
+  const fin=[a[0]+Math.cos(an)*d,a[1]+Math.sin(an)*d];return [s?[a[0]+Math.cos(r)*l1,a[1]+Math.sin(r)*l1]:mp(a,fin,l1/(l1+l2)),fin]}
+const n1=v=>v.map(x=>x.toFixed(1)).join(' ');
+const tr=(ps,c,w)=>`<path d="M${ps.map(n1).join('L')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const C={piel:'#d99a6c',pielB:'#b97b50',cam:'#f6b73c',pan:'#0b5d6b',panB:'#08434e',pelo:'#eef1f0'};
+function figura(P,flip,id){
+  const sw=P.sw||0,hw=P.hw||0,ti=(P.tilt||0)*Math.PI/180;
+  const v=P.top?[0,1]:[Math.cos(ti),Math.sin(ti)], h=P.top?[0,1]:[1,0];
+  const sF=[P.sh[0]+v[0]*sw,P.sh[1]+v[1]*sw],sB=[P.sh[0]-v[0]*sw,P.sh[1]-v[1]*sw],hF=[P.hip[0]+h[0]*hw,P.hip[1]+h[1]*hw],hB=[P.hip[0]-h[0]*hw,P.hip[1]-h[1]*hw];
+  const pierna=(a,k,f,g,c)=>{const r=k?[k,f]:ik(a,f,L.muslo,L.pierna,P.kn);let s='';
+    if(g){const sh=Math.atan2(r[1][1]-r[0][1],r[1][0]-r[0][0]),an=r[1][1]>179?(g>0?0:Math.PI):sh-g*Math.PI/2;s=tr([r[1],[r[1][0]+Math.cos(an)*11,r[1][1]+Math.sin(an)*11]],c===C.pan?C.piel:C.pielB,9)}
+    else s=tr([r[1],[r[1][0]+.1,r[1][1]]],C.piel,11);
+    return s+tr([a,r[0]],c,16)+tr([r[0],r[1]],c,12.5)};
+  const bra=(a,t,s,c,m)=>{const r=ik(a,t,L.brazo,L.ante,s);return tr([a,r[0],r[1]],c,9.5)+tr([a,mp(a,r[0],.55)],m,12.5)};
+  const bF=()=>bra(sF,P.hF,P.eF??P.el,C.piel,'#e0a02a'),bB=()=>bra(sB,P.hB,P.eB??P.el,sw?C.piel:C.pielB,sw?'#e0a02a':'#c98a1c');
+  const pF=()=>pierna(hF,P.kF,P.fF,P.gF??P.g,C.pan),pB=()=>pierna(hB,P.kB,P.fB,P.gB??P.g,sw?C.pan:C.panB);
+  let tor;
+  if(sw)tor=`<path d="M${n1(sB)}L${n1(sF)}L${n1(hF)}L${n1(hB)}Z" fill="${C.cam}" stroke="${C.cam}" stroke-width="13" stroke-linejoin="round"/>`;
+  else{const m=mp(P.sh,P.hip,.5),dx=P.hip[0]-P.sh[0],dy=P.hip[1]-P.sh[1],d=Math.hypot(dx,dy),b=(P.b||0)*2,q=[m[0]+dy/d*b,m[1]-dx/d*b];
+    tor=`<path d="M${n1(P.sh)}Q${n1(q)} ${n1(P.hip)}" fill="none" stroke="${C.cam}" stroke-width="22" stroke-linecap="round"/>`}
+  const cu=tr([P.sh,P.hd],C.piel,10);
+  const cr=Math.atan2(P.hd[1]-P.sh[1],P.hd[0]-P.sh[0]);let fx,fy;
+  if(P.front||P.top){fx=-Math.cos(cr)*5;fy=-Math.sin(cr)*5}else{const f=P.f*Math.PI/180;fx=Math.cos(f)*5-Math.cos(cr)*3;fy=Math.sin(f)*5-Math.sin(cr)*3}
+  const cab=`<clipPath id="${id}"><circle cx="${P.hd[0]}" cy="${P.hd[1]}" r="14"/></clipPath><circle cx="${P.hd[0]}" cy="${P.hd[1]}" r="14" fill="${C.pelo}"/><circle cx="${P.hd[0]+fx}" cy="${P.hd[1]+fy}" r="13" fill="${C.piel}" clip-path="url(#${id})"/>`;
+  let fondo='';
+  if(P.top)fondo='<rect x="34" y="62" width="222" height="96" rx="8" fill="#8cc4ca"/>';
+  else fondo=`<rect x="-300" y="192" width="900" height="200" fill="#a9d0d4"/>`+(P.wall?`<rect x="${P.wall-14}" y="-120" width="9" height="312" fill="#7fb3ba"/>`:`<rect x="${P.sh[1]<60?100:24}" y="190" width="${P.sh[1]<60?100:252}" height="6" rx="3" fill="#3f97a3"/>`);
+  let cinta='';if(P.strap){const f=ik(hF,P.fF,L.muslo,L.pierna,P.kn)[1],m=ik(sF,P.hF,L.brazo,L.ante,P.el)[1];cinta=tr([m,[f[0]+3,f[1]-4]],'#c4513a',4)}
+  const todo=P.front?cu+pB()+pF()+tor+cab+bB()+bF():P.top?pB()+pF()+bB()+bF()+cu+tor+cab:bB()+pB()+cu+tor+pF()+cab+cinta+bF();
+  return `<g${flip?' transform="translate(300 0) scale(-1 1)"':''}>${fondo}${todo}</g>`}
+function pose(id,u){const s=D[id],n=s.length-1,x=Math.min(n-1e-6,Math.max(0,u*n)),i=Math.floor(x);return mezcla(s[i],s[i+1],x-i)}
+let nclip=0;
+const svg=(id,u,flip)=>`<svg viewBox="${ZOOM[id]||'0 -40 300 240'}" aria-hidden="true">${figura(pose(id,u),flip,'c'+(nclip++%60))}</svg>`;
+
+/* ───────── Ejercicios ───────── */
+const E={
+ marcha:{n:'Marcha en el sitio',d:'Camina sin moverte del sitio, subiendo las rodillas con calma y soltando los brazos.',r:1.6},
+ brazos:{n:'Subir los brazos',d:'Sube los brazos al coger aire y bájalos al soltarlo. Hombros lejos de las orejas.',r:6},
+ gato:{n:'Gato y vaca',d:'A cuatro patas. Redondea la espalda al soltar el aire y húndela un poco al cogerlo. Despacio.',r:6},
+ nino:{n:'Postura del niño',d:'Lleva la cadera hacia los talones y alarga los brazos. Si no llegas, pon un cojín debajo.'},
+ rodilla:{n:'Una rodilla al pecho',l:'pierna',d:'Boca arriba, abraza una rodilla y acércala al pecho. El otro pie se queda apoyado.'},
+ rodillas:{n:'Dos rodillas al pecho',d:'Boca arriba, abraza las dos rodillas y deja que descanse la zona baja de la espalda.'},
+ giro:{n:'Rodillas de lado a lado',d:'Boca arriba, brazos abiertos. Deja caer las rodillas a un lado y luego al otro, sin forzar.',r:7},
+ figura4:{n:'Estirar el glúteo',l:'pierna',d:'Cruza el tobillo sobre la otra rodilla y tira del muslo hacia ti. Debe tirar en el glúteo.'},
+ pelvis:{n:'Bascular la pelvis',d:'Boca arriba, pega la zona baja de la espalda al suelo apretando la barriga. Aguanta 3 segundos y suelta.',r:6},
+ puente:{n:'Puente',d:'Aprieta los glúteos y sube la cadera hasta alinearla con rodillas y hombros. Baja despacio.',r:6},
+ gemelo:{n:'Gemelo en la pared',l:'pierna',d:'Manos en la pared. La pierna de atrás, estirada y con el talón pegado al suelo.'},
+ flexor:{n:'Parte delantera de la cadera',l:'cadera',d:'Rodilla de atrás sobre un cojín. Lleva la cadera hacia delante sin arquear la espalda.'},
+ isquios:{n:'Parte de atrás del muslo',l:'pierna',d:'Boca arriba, pasa una toalla por el pie y sube la pierna. La rodilla puede quedar algo doblada.'},
+ mariposa:{n:'Mariposa',d:'Sentado, junta las plantas de los pies y deja caer las rodillas. Espalda larga. Siéntate en un cojín si te ayuda.'},
+ cuello:{n:'Lado del cuello',l:'lado',d:'Lleva la oreja hacia ese hombro. La mano solo acompaña, no tira. El otro hombro, abajo.'},
+ hombro:{n:'Brazo cruzado',l:'brazo',d:'Cruza el brazo por delante del pecho y acércalo con la otra mano. No subas el hombro.'},
+ mesa:{n:'Mesa contra la pared',d:'Manos en la pared, da pasos atrás y baja el pecho entre los brazos. Rodillas un poco flexionadas.'},
+ pecho:{n:'Abrir el pecho',d:'De pie, junta las manos detrás y aléjalas del cuerpo. Saca el pecho sin arquear la zona baja.'},
+ lateral:{n:'Inclinación lateral',l:'lado',d:'Sube el brazo contrario e inclínate hacia ese lado, sin irte hacia delante.'},
+ cuad:{n:'Parte delantera del muslo',l:'pierna',d:'Una mano en la pared. Coge el tobillo y acerca el talón al glúteo, con las rodillas juntas.'},
+ pajaro:{n:'Brazo y pierna contrarios',d:'A cuatro patas, estira un brazo y la pierna contraria. Aguanta 3 segundos y cambia.',r:6},
+ esfinge:{n:'Esfinge',d:'Boca abajo, apóyate en los antebrazos y alarga el pecho. Si notas molestia en la espalda, quédate tumbado.'},
+ respira:{n:'Respiración tranquila',d:'Boca arriba, manos en la barriga. Coge aire en 4 segundos y suéltalo en 6. No hay nada más que hacer.',r:10}
+};
+const R=[
+ {n:'Espalda baja',d:'Soltar la zona lumbar y los glúteos.',e:f=>['gato','nino','rodilla','giro','figura4',f?'puente':'pelvis']},
+ {n:'Cadera y piernas',d:'Quitar rigidez de estar sentado y de andar.',e:()=>['gemelo','flexor','isquios','mariposa','rodillas']},
+ {n:'Cuello, hombros y espalda alta',d:'Descargar la parte de arriba.',e:()=>['cuello','hombro','pecho','mesa','gato','nino']},
+ {n:'Cuerpo entero',d:'Un repaso completo de pies a cabeza.',e:f=>['lateral','cuad',f?'pajaro':'gato','esfinge','isquios']}
+];
+const F=[{n:'Marea baja',a:1,b:35,prep:20},{n:'Marea media',a:36,b:70,prep:15},{n:'Marea alta',a:71,b:100,prep:10}];
+const fase=d=>d<=35?0:d<=70?1:2, rutina=d=>R[(d-1)%4], ejercicios=d=>rutina(d).e(fase(d));
+/* 2 min de calentamiento + 2 vueltas de 8 min + 2 min de respiración = 20 min exactos */
+function pasos(d){const pr=F[fase(d)].prep,o=[],add=(id,b,lado,t=60)=>o.push({id,b,lado,prep:pr,work:t-pr});
+  add('marcha','Calentamiento');add('brazos','Calentamiento');
+  for(let v=1;v<=2;v++)for(const id of ejercicios(d))(E[id].l?[0,1]:[null]).forEach(l=>add(id,`Vuelta ${v} de 2`,l));
+  add('respira','Vuelta a la calma',null,120);return o}
+const txtLado=(e,l)=>l==null?'':{pierna:['Pierna derecha','Pierna izquierda'],cadera:['Rodilla derecha atrás','Rodilla izquierda atrás'],lado:['Hacia la derecha','Hacia la izquierda'],brazo:['Brazo derecho','Brazo izquierdo']}[E[e].l][l];
+
+/* ───────── Datos ───────── */
+const CL='marea-v1';let S={dias:{},voz:true,pitidos:true,aviso:false};
+try{S={...S,...JSON.parse(localStorage.getItem(CL)||'{}')}}catch(e){}
+const guarda=()=>{try{localStorage.setItem(CL,JSON.stringify(S))}catch(e){}};
+const fecha=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const siguiente=()=>{for(let i=1;i<=100;i++)if(!S.dias[i])return i;return null};
+function racha(){const s=new Set(Object.values(S.dias).map(x=>x.f)),d=new Date();d.setHours(12,0,0,0);let n=0;if(!s.has(fecha(d)))d.setDate(d.getDate()-1);while(s.has(fecha(d))){n++;d.setDate(d.getDate()-1)}return n}
+
+/* ───────── Inicio ───────── */
+function pinta(){
+  const h=Object.keys(S.dias).length,sg=siguiente(),d=sg||100,hoy=Object.values(S.dias).some(x=>x.f===fecha());
+  $('ola').style.transform=`translateY(${196-h*1.0}px)`;
+  $('tDia').textContent=sg?`Día ${d}`:'100 días';
+  $('tSub').textContent=sg?'de 100 · 20 minutos':'Lo has conseguido';
+  $('tRut').textContent=!sg?'Reto completado. Enhorabuena.':hoy?'Lo de hoy ya está hecho':rutina(d).n;
+  $('tDes').textContent=!sg?'Puedes repetir cualquier día tocándolo abajo.':hoy?`Mañana toca: ${rutina(d).n.toLowerCase()}.`:rutina(d).d+' Dos vueltas con calma.';
+  $('bEmpezar').hidden=!sg;$('bVer').hidden=!sg;
+  $('bEmpezar').textContent=hoy?`Hacer ya el día ${d}`:'Empezar';$('bEmpezar').className=hoy?'sec':'pri';
+  $('nHechos').textContent=h;$('nRacha').textContent=racha();$('nMin').textContent=h*20;
+  $('fases').innerHTML=F.map(f=>{let b='';for(let i=f.a;i<=f.b;i++)b+=`<button data-d="${i}" class="${S.dias[i]?'ok':i===sg?'sig':''}" aria-label="Día ${i}${S.dias[i]?', hecho':i===sg?', siguiente':''}">${i}</button>`;
+    return `<div class="fase"><h3>${f.n}</h3><p>Días ${f.a} a ${f.b} · ${60-f.prep} segundos por ejercicio</p><div class="dias">${b}</div></div>`}).join('')}
+const cierra=()=>$('dlg').close();
+function hoja(html,obl){$('hoja').innerHTML=html;$('dlg').dataset.obl=obl?1:'';if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
+$('dlg').addEventListener('cancel',e=>{if($('dlg').dataset.obl)e.preventDefault()});
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg')&&!$('dlg').dataset.obl)cierra()});
+function verDia(d){const ok=S.dias[d];
+  hoja(`<h2>Día ${d}: ${rutina(d).n.toLowerCase()}</h2><p>${ok?'Hecho el '+ok.f.split('-').reverse().join('/')+(ok.s?' · Espalda: '+ok.s.toLowerCase():'')+'.':'Calentamiento, dos vueltas a estos ejercicios y respiración final.'}</p>
+  <ul class="lista">${ejercicios(d).map(id=>`<li>${svg(id,1)}<div><b>${E[id].n}</b>${E[id].l?'<small>A los dos lados</small>':''}</div></li>`).join('')}</ul>
+  <button class="pri" data-a="ir" data-d="${d}">${ok?'Repetir este día':'Empezar'}</button><button class="sec" data-a="marca" data-d="${d}">${ok?'Quitar la marca':'Marcar como hecho'}</button><button class="sec" data-a="cierra">Cerrar</button>`)}
+function ajustes(){hoja(`<h2>Ajustes y ayuda</h2>
+  <label class="op">Voz que explica<input type="checkbox" id="oVoz" ${S.voz?'checked':''}></label><label class="op">Pitidos<input type="checkbox" id="oPit" ${S.pitidos?'checked':''}></label>
+  <details><summary>Qué necesitas</summary><p>Esterilla, una pared, un cojín y una toalla larga. Ropa cómoda y descalzo o con calcetines que no resbalen.</p></details>
+  <details><summary>Cuándo parar</summary><p>Debe notarse un tirón suave, como mucho 4 sobre 10. Si aparece dolor agudo, hormigueo, mareo o un dolor que baja por la pierna, para.</p><p>Si se repite, consulta con un médico o fisioterapeuta. Acude a urgencias si pierdes fuerza en una pierna, se te duerme la zona de la entrepierna o tienes problemas nuevos para controlar la orina o las heces.</p></details>
+  <details><summary>Copia de seguridad</summary><p>El progreso solo se guarda en este iPhone. Copia este texto en Notas de vez en cuando. Para recuperarlo, pégalo aquí y pulsa Recuperar.</p><textarea id="txt" aria-label="Copia de seguridad" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea><p class="av" id="av" role="status"></p><button class="sec" data-a="copia">Copiar</button><button class="sec" data-a="recupera">Recuperar</button></details>
+  <button class="pri" data-a="cierra">Listo</button>`);$('txt').value=JSON.stringify(S.dias);
+  $('oVoz').onchange=e=>{S.voz=e.target.checked;guarda()};$('oPit').onchange=e=>{S.pitidos=e.target.checked;guarda()}}
+const intento=d=>{if(S.aviso)return empieza(d);
+  hoja(`<h2>Antes de la primera vez</h2><p>Ten a mano la esterilla, un cojín y una toalla larga, cerca de una pared.</p><p>Busca un tirón suave y respira. Si algo duele, afloja o pulsa Saltar. Si aparece hormigueo, mareo o dolor que baja por la pierna, para y consulta con un médico o fisioterapeuta.</p><button class="pri" data-a="acepta" data-d="${d}">Entendido, empezar</button><button class="sec" data-a="cierra">Ahora no</button>`)};
+$('hoja').addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const d=+b.dataset.d,a=b.dataset.a;
+  if(a==='cierra')cierra();
+  if(a==='ir'){cierra();intento(d)}
+  if(a==='acepta'){S.aviso=true;guarda();cierra();empieza(d)}
+  if(a==='marca'){if(S.dias[d])delete S.dias[d];else S.dias[d]={f:fecha()};guarda();pinta();cierra()}
+  if(a==='copia'){try{await navigator.clipboard.writeText($('txt').value);$('av').textContent='Copiado. Pégalo en Notas.'}catch(x){$('txt').select();$('av').textContent='Mantén pulsado el texto y elige Copiar.'}}
+  if(a==='recupera'){try{const o=JSON.parse($('txt').value),n={};if(!o||typeof o!=='object'||Array.isArray(o))throw 0;
+      for(const k in o)if(+k>=1&&+k<=100&&Number.isInteger(+k)&&/^\d{4}-\d\d-\d\d$/.test(o[k]&&o[k].f)){n[+k]={f:o[k].f};if(['Mejor','Igual','Peor'].includes(o[k].s))n[+k].s=o[k].s}
+      if(!Object.keys(n).length)throw 0;S.dias=n;guarda();pinta();$('av').textContent=`Días recuperados: ${Object.keys(n).length}.`}catch(x){$('av').textContent='Ese texto no es una copia válida. No se ha cambiado nada.'}}
+  if(a==='sigue'){cierra();pausa(false)}
+  if(a==='fuera'){cierra();acaba()}
+  if(a==='hecho')termina();
+  if(a==='siente'){const s=b.dataset.s;if(S.dias[ultimo])S.dias[ultimo].s=s;guarda();pinta();
+    if(s==='Peor')hoja(`<h2>Gracias por decirlo</h2><p>Mañana hazlo más suave: menos recorrido y salta lo que te moleste. Si te duele, descansa un día; el reto te espera.</p><p>Si empeora varios días seguidos o el dolor baja por la pierna, consulta con un médico o fisioterapeuta.</p><button class="pri" data-a="cierra">Vale</button>`);else cierra()}
+});
+$('fases').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)verDia(+b.dataset.d)});
+$('bVer').onclick=()=>verDia(siguiente());$('bAj').onclick=ajustes;$('bEmpezar').onclick=()=>intento(siguiente());
+
+/* ───────── Sonido, voz y pantalla encendida ───────── */
+let ac,wl;
+function pita(f=660,t=.16){if(!S.pitidos||!ac)return;try{const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.3,n+.02);g.gain.exponentialRampToValueAtTime(.0001,n+t);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+t+.02)}catch(e){}}
+function di(t){if(!S.voz||!('speechSynthesis'in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='es-ES';u.rate=.95;const v=speechSynthesis.getVoices().find(v=>/^es[-_]ES/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}
+const calla=()=>{if('speechSynthesis'in window)speechSynthesis.cancel()};
+async function despierta(){try{if('wakeLock'in navigator)wl=await navigator.wakeLock.request('screen')}catch(e){}}
+
+/* ───────── Sesión ───────── */
+let Z=null,raf,ultimo=null;
+function empieza(d){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
+  Z={d,p:pasos(d),i:0,t:0,on:true,ult:performance.now(),dicho:new Set()};$('inicio').hidden=true;$('sesion').hidden=false;despierta();entra(0);cancelAnimationFrame(raf);raf=requestAnimationFrame(tic)}
+function entra(i,t=0){Z.i=i;Z.t=t;Z.sg=null;const s=Z.p[i],e=E[s.id],l=txtLado(s.id,s.lado);
+  $('nom').textContent=e.n;$('lado').textContent=l;$('como').textContent=e.d;$('vuelta').textContent=s.b;$('bAnt').disabled=!i;$('bAnt').style.opacity=i?1:.4;
+  di(`${e.n}. ${l?l+'. ':''}${Z.dicho.has(s.id)?'':e.d}`);Z.dicho.add(s.id)}
+const mmss=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+function tic(n){if(!Z)return;raf=requestAnimationFrame(tic);const dt=Math.min(1,(n-Z.ult)/1000);Z.ult=n;if(Z.on)Z.t+=dt;
+  let s=Z.p[Z.i];const tot=s.prep+s.work;
+  if(Z.t>=tot){if(Z.i===Z.p.length-1)return termina();entra(Z.i+1,Z.t-tot);s=Z.p[Z.i]}
+  const pr=Z.t<s.prep,q=Math.ceil(pr?s.prep-Z.t:s.prep+s.work-Z.t),k=(pr?'p':'w')+q;
+  if(k!==Z.sg){const antes=Z.sg;Z.sg=k;$('seg').textContent=q>=60?mmss(q):q;$('sesion').classList.toggle('prep',pr);$('estado').textContent=Z.on?(pr?'Prepárate':'Mantén y respira'):'En pausa';if(Z.on&&!pr&&E[s.id].r)$('estado').textContent='Muévete despacio';
+    let r=-Z.t,T=0;Z.p.forEach((x,j)=>{T+=x.prep+x.work;if(j>=Z.i)r+=x.prep+x.work});r=Math.max(0,Math.ceil(r));$('queda').textContent='Quedan '+mmss(r);$('prog').style.width=(100-r/T*100)+'%';
+    if(antes&&Z.on){if(!pr&&antes[0]==='p')pita(880,.35);else if(q<=3)pita(pr?520:660,.12)}}
+  if(!Z.df||n-Z.df>40){Z.df=n;const e=E[s.id];let u;const c=x=>(1-Math.cos(x*Math.PI*2))/2;
+    if(e.r)u=c((Z.t/e.r)%1);else u=pr?c((Z.t/5)%1):Math.min(1,(Z.t-s.prep)/3)*(.96+.04*Math.cos(Z.t*1.3));
+    $('dib').innerHTML=svg(s.id,u,(s.lado===1)!==(s.id==='cuad'))}}
+function pausa(x){if(!Z)return;Z.on=!x;Z.sg=null;$('bPausa').textContent=x?'Seguir':'Pausa';if(x)calla();else{despierta();try{ac&&ac.resume()}catch(e){}}}
+function acaba(){cancelAnimationFrame(raf);calla();try{wl&&wl.release()}catch(e){}$('sesion').hidden=true;$('inicio').hidden=false;$('bPausa').textContent='Pausa';Z=null;pinta();scrollTo(0,0)}
+function termina(){const d=Z.d,nuevo=!S.dias[d];if(nuevo){S.dias[d]={f:fecha()};guarda()}acaba();pita(990,.5);di('Muy bien. Sesión terminada.');
+  const h=Object.keys(S.dias).length;ultimo=d;hoja(`<h2>${h===100?'100 días. Enhorabuena.':`Día ${d} hecho`}</h2><p>${h===100?'Has completado el reto entero.':`Llevas ${h} de 100. Levántate despacio y bebe un poco de agua.`}</p><p><b>¿Cómo notas la espalda respecto a antes de empezar?</b></p>${['Mejor','Igual','Peor'].map(s=>`<button class="sec" data-a="siente" data-s="${s}">${s}</button>`).join('')}`,1)}
+$('bPausa').onclick=()=>pausa(Z.on);
+$('bSig').onclick=()=>{if(Z.i<Z.p.length-1)entra(Z.i+1);else termina()};
+$('bAnt').onclick=()=>{if(Z.i)entra(Z.i-1)};
+$('bSalir').onclick=()=>{pausa(true);hoja(`<h2>¿Lo dejamos aquí?</h2><p>Unos minutos también cuentan. Tú decides si das el día por hecho.</p><button class="pri" data-a="sigue">Seguir con la sesión</button><button class="sec" data-a="hecho">Terminar y marcar el día</button><button class="sec" data-a="fuera">Salir sin marcar</button>`,1)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(Z&&Z.on)pausa(true)}else if(!Z)pinta()});
+pinta();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
